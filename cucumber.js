@@ -9,7 +9,7 @@ module.exports = {
     requireModule: ['tsx/cjs'],
     format: [
       'progress',
-      'allure-cucumberjs/reporter'
+      ['allure-cucumberjs/reporter', 'allure-results/.allure-stream.log']
     ],
     formatOptions: {
       resultsDir: 'allure-results'
