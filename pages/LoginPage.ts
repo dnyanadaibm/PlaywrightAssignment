@@ -17,6 +17,7 @@ export class LoginPage {
 
   async clickLogin(): Promise<void> {
     await this.page.locator('#login-btn').click();
+    await this.page.waitForLoadState('networkidle');
   }
 
   /**

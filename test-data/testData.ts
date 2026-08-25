@@ -23,6 +23,11 @@ if (!process.env.EVENTHUB_USERNAME || !process.env.EVENTHUB_PASSWORD) {
 // across all step-definition files within the same test run.
 const eventName = `Automation_Event_${Date.now()}`;
 
+// Always one year from today so the form's "must be a future date" validation passes.
+const futureDate = new Date();
+futureDate.setFullYear(futureDate.getFullYear() + 1);
+const eventDate = futureDate.toISOString().slice(0, 16); // YYYY-MM-DDTHH:mm
+
 export const TestData = {
   baseUrl: 'https://eventhub.rahulshettyacademy.com/',
 
@@ -36,8 +41,8 @@ export const TestData = {
   eventCategory: 'Concert',
   eventCity: 'Mumbai',
   eventVenue: 'Test Venue',
-  /** datetime-local format: YYYY-MM-DDTHH:mm */
-  eventDate: '2025-12-31T18:00',
+  /** datetime-local format: YYYY-MM-DDTHH:mm — computed as 1 year from today */
+  eventDate,
   eventPrice: '100',
   eventSeats: '50',
   /** Publicly accessible placeholder image used for the banner URL field */
